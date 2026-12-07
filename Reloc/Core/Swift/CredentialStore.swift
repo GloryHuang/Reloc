@@ -59,17 +59,18 @@ public enum MapSource: String, CaseIterable, Codable, Identifiable, Sendable {
 
     /// True when the tile source uses pure WGS-84 coordinates (no GCJ-02 shift in Mainland China).
     ///
-    /// Tencent's raster endpoints (`rt*.map.gtimg.com` / `p*.map.gtimg.com`) are drawn on a plain
-    /// WGS-84 Web Mercator grid even though Tencent's public APIs hand out GCJ-02 coordinates for
-    /// Mainland China. Verified against ground truth (the Forbidden City central axis and the Bund
-    /// river bank) — the rendered raster lines up with WGS-84 landmarks, so no datum shift may be
-    /// applied when feeding or reading tile coordinates. Apple's native MapKit is the only source
-    /// that needs the GCJ-02 path.
+    /// Tencent's raster endpoints (`rt*.map.gtimg.com` / `p*.map.gtimg.com`) are drawn on a GCJ-02
+    /// Web Mercator grid, matching the coordinates Tencent's own APIs hand out for Mainland China.
+    /// Measured against WGS-84 satellite imagery at z17: the same tile index shows features about
+    /// 580 px east / 170 px north of where a WGS-84 grid would place them, i.e. ~0.0055° E and
+    /// ~0.0014° N — the size and direction of the GCJ-02 offset (a 500 m class shift). So tile
+    /// coordinates must go through the GCJ-02 path exactly like Apple's native map, otherwise
+    /// picked waypoints and road-snapped routes land beside the roads instead of on them.
     public var isPureWGS84: Bool {
         switch self {
-        case .appleNative:
+        case .appleNative, .tencentStreet, .tencentSatellite:
             return false
-        case .tencentStreet, .tencentSatellite, .globalStreet, .globalOSM, .globalSatellite:
+        case .globalStreet, .globalOSM, .globalSatellite:
             return true
         }
     }

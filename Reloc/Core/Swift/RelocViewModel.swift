@@ -551,8 +551,9 @@ public final class RelocViewModel: ObservableObject {
 
     // MARK: - Coordinate Mapping Helpers
 
-    /// True only when displaying Apple's native MapKit with Mainland China GCJ-02 correction enabled.
-    /// Every tile source (Tencent included) is drawn on a WGS-84 grid and never applies the shift.
+    /// True whenever the active basemap is drawn on a GCJ-02 grid — Apple's native MapKit and
+    /// Tencent's street/satellite tiles alike — and the user has the correction switch on.
+    /// Only the pure WGS-84 tile sources (Esri, OSM) skip the shift.
     public var usesGCJ02MapCoordinates: Bool {
         !mapSource.isPureWGS84 && gcj02CorrectionEnabled
     }

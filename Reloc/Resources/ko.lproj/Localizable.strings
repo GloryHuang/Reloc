@@ -22,8 +22,8 @@
 "appearance.dark" = "다크";
 
 "map.source.apple" = "Apple 지도 (시스템 기본)";
-"map.source.tencent_street" = "텐센트 지도 (WGS-84)";
-"map.source.tencent_satellite" = "텐센트 위성 (WGS-84)";
+"map.source.tencent_street" = "텐센트 지도 (GCJ-02)";
+"map.source.tencent_satellite" = "텐센트 위성 (GCJ-02)";
 "map.source.esri_street" = "글로벌 스트리트 (Esri · WGS-84)";
 "map.source.osm" = "OpenStreetMap (오픈 · WGS-84)";
 "map.source.esri_satellite" = "글로벌 위성 (Esri · WGS-84)";

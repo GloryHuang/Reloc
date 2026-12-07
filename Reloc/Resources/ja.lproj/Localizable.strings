@@ -22,8 +22,8 @@
 "appearance.dark" = "ダーク";
 
 "map.source.apple" = "Appleマップ（システム標準）";
-"map.source.tencent_street" = "Tencentマップ（WGS-84）";
-"map.source.tencent_satellite" = "Tencent衛星写真（WGS-84）";
+"map.source.tencent_street" = "Tencentマップ（GCJ-02）";
+"map.source.tencent_satellite" = "Tencent衛星写真（GCJ-02）";
 "map.source.esri_street" = "世界市街図（Esri · WGS-84）";
 "map.source.osm" = "OpenStreetMap（オープン · WGS-84）";
 "map.source.esri_satellite" = "世界衛星写真（Esri · WGS-84）";

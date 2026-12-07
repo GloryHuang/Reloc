@@ -22,8 +22,8 @@
 "appearance.dark" = "Dark";
 
 "map.source.apple" = "Apple Maps (System Default)";
-"map.source.tencent_street" = "Tencent Maps (WGS-84)";
-"map.source.tencent_satellite" = "Tencent Satellite (WGS-84)";
+"map.source.tencent_street" = "Tencent Maps (GCJ-02)";
+"map.source.tencent_satellite" = "Tencent Satellite (GCJ-02)";
 "map.source.esri_street" = "Global Street (Esri · WGS-84)";
 "map.source.osm" = "OpenStreetMap (Open · WGS-84)";
 "map.source.esri_satellite" = "Global Satellite (Esri · WGS-84)";
@@ -64,7 +64,7 @@
 "settings.language.system" = "Follow System";
 "settings.map_source" = "Map Source";
 "settings.apple_map_style" = "Apple Maps Style";
-"settings.appearance.footer" = "Uses Apple Maps (MapKit) by default. Switch to Tencent Maps / Tencent Satellite for Mainland China tiles with denser roads and POIs (no API key), or Global Street, OpenStreetMap, or Global Satellite for pure international WGS-84 tiles.";
+"settings.appearance.footer" = "Uses Apple Maps (MapKit) by default. Switch to Tencent Maps / Tencent Satellite (GCJ-02 tiles) for Mainland China tiles with denser roads and POIs (no API key), or Global Street, OpenStreetMap, or Global Satellite for pure international WGS-84 tiles.";
 "settings.section.shortcuts" = "Shortcuts";
 "settings.shortcuts.start_summary" = "Pick favorite → Start GPS → Jump to Location Services to clear cache";
 "settings.shortcuts.stop_summary" = "Stop GPS → Attach 7s PiP timer & jump to Location Services for real GPS";

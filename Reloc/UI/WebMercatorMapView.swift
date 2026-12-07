@@ -5,7 +5,8 @@ import UIKit
 
 /// Pure UIKit Web Mercator (EPSG:3857) tile map view for tile sources that are not Apple's `MKMapView`.
 /// Completely independent of `MKMapView` so Apple China GeoServices / AutoNavi ("高德地图")
-/// logos and GCJ-02 shifts never appear. Every tile source is WGS-84 (Esri, OSM and Tencent alike).
+/// logos never appear. Coordinates handed in are already in the basemap's own datum: WGS-84 for
+/// the international Esri/OSM tiles, GCJ-02 for Tencent (see `RelocViewModel.usesGCJ02MapCoordinates`).
 struct WebMercatorMapView: UIViewRepresentable {
     let activeCoordinate: CLLocationCoordinate2D
     var activeHeadingDegrees: Double? = nil
@@ -908,8 +909,9 @@ final class WebMercatorCanvasView: UIView, UIGestureRecognizerDelegate {
         case .globalSatellite:
             return URL(string: "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/\(key.z)/\(key.y)/\(key.x)")!
         case .tencentStreet, .tencentSatellite:
-            // Tencent serves WGS-84 Web Mercator tiles with a TMS (bottom-up) row index, so the
+            // Tencent serves GCJ-02 Web Mercator tiles with a TMS (bottom-up) row index, so the
             // XYZ row must be flipped; the x/16, y/16 directory grouping only applies to imagery.
+            // The GCJ-02 datum is handled upstream by `MapSource.isPureWGS84 == false`.
             let flippedY = (1 << key.z) - 1 - key.y
             let shard = (key.x + key.y) % 4
             if key.source == .tencentSatellite {

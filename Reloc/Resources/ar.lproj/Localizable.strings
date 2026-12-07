@@ -22,8 +22,8 @@
 "appearance.dark" = "داكن";
 
 "map.source.apple" = "خرائط Apple (الافتراضي)";
-"map.source.tencent_street" = "خرائط Tencent (WGS-84)";
-"map.source.tencent_satellite" = "أقمار Tencent الصناعية (WGS-84)";
+"map.source.tencent_street" = "خرائط Tencent (GCJ-02)";
+"map.source.tencent_satellite" = "أقمار Tencent الصناعية (GCJ-02)";
 "map.source.esri_street" = "الشوارع العالمية (Esri · WGS-84)";
 "map.source.osm" = "OpenStreetMap (مفتوحة · WGS-84)";
 "map.source.esri_satellite" = "الأقمار الصناعية العالمية (Esri · WGS-84)";

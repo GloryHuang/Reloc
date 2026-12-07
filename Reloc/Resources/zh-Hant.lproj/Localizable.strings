@@ -22,8 +22,8 @@
 "appearance.dark" = "深色";
 
 "map.source.apple" = "Apple 地圖（系統預設）";
-"map.source.tencent_street" = "騰訊地圖（WGS-84）";
-"map.source.tencent_satellite" = "騰訊衛星圖（WGS-84）";
+"map.source.tencent_street" = "騰訊地圖（GCJ-02）";
+"map.source.tencent_satellite" = "騰訊衛星圖（GCJ-02）";
 "map.source.esri_street" = "全球街道圖（Esri · WGS-84）";
 "map.source.osm" = "OpenStreetMap（開源 · WGS-84）";
 "map.source.esri_satellite" = "全球衛星圖（Esri · WGS-84）";
