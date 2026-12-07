@@ -25,7 +25,15 @@ concurrency:
 
 jobs:
   build:
-    runs-on: macos-latest
+    # Queue two macOS images at once: a single `macos-latest` job can sit in the
+    # hosted-runner queue for 15+ minutes and get auto-cancelled when the pool is
+    # busy. Whichever image is acquired first produces the IPA; the other may be
+    # cancelled or run wastefully, so fail-fast stays off.
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, macos-15]
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 40
 
     steps:
@@ -91,14 +99,14 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: build-log
+          name: build-log-${{ matrix.os }}
           path: build.log
           if-no-files-found: ignore
 
       - name: Upload unsigned IPA
         uses: actions/upload-artifact@v4
         with:
-          name: Reloc-unsigned-ipa
+          name: Reloc-unsigned-ipa-${{ matrix.os }}
           path: build/Reloc-unsigned.ipa
           if-no-files-found: error
           retention-days: 14
