@@ -3,9 +3,9 @@ import MapKit
 import SwiftUI
 import UIKit
 
-/// Pure UIKit Web Mercator (EPSG:3857) tile map view for WGS-84 global tile sources.
+/// Pure UIKit Web Mercator (EPSG:3857) tile map view for tile sources that are not Apple's `MKMapView`.
 /// Completely independent of `MKMapView` so Apple China GeoServices / AutoNavi ("高德地图")
-/// logos and GCJ-02 shifts never appear.
+/// logos and GCJ-02 shifts never appear. Every tile source is WGS-84 (Esri, OSM and Tencent alike).
 struct WebMercatorMapView: UIViewRepresentable {
     let activeCoordinate: CLLocationCoordinate2D
     var activeHeadingDegrees: Double? = nil
@@ -747,7 +747,7 @@ final class WebMercatorCanvasView: UIView, UIGestureRecognizerDelegate {
         guard bounds.width > 1, bounds.height > 1 else { return }
 
         let worldPixels = 256.0 * pow(2.0, currentZoom)
-        let tileZ = max(2, min(19, Int(ceil(currentZoom))))
+        let tileZ = max(2, min(mapSource.maximumTileLevel, Int(ceil(currentZoom))))
         let n = 1 << tileZ
 
         let halfW = Double(bounds.width) / 2.0 / worldPixels
@@ -907,6 +907,17 @@ final class WebMercatorCanvasView: UIView, UIGestureRecognizerDelegate {
             return URL(string: "https://tile.openstreetmap.org/\(key.z)/\(key.x)/\(key.y).png")!
         case .globalSatellite:
             return URL(string: "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/\(key.z)/\(key.y)/\(key.x)")!
+        case .tencentStreet, .tencentSatellite:
+            // Tencent serves WGS-84 Web Mercator tiles with a TMS (bottom-up) row index, so the
+            // XYZ row must be flipped; the x/16, y/16 directory grouping only applies to imagery.
+            let flippedY = (1 << key.z) - 1 - key.y
+            let shard = (key.x + key.y) % 4
+            if key.source == .tencentSatellite {
+                let groupX = key.x >> 4
+                let groupY = flippedY >> 4
+                return URL(string: "https://p\(shard).map.gtimg.com/sateTiles/\(key.z)/\(groupX)/\(groupY)/\(key.x)_\(flippedY).jpg")!
+            }
+            return URL(string: "https://rt\(shard).map.gtimg.com/tile?z=\(key.z)&x=\(key.x)&y=\(flippedY)&type=vector&styleid=3")!
         }
     }
 

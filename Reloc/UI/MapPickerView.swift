@@ -102,7 +102,7 @@ struct MapPickerView: View {
 
     var body: some View {
         ZStack(alignment: .top) {
-            if viewModel.mapSource.isPureWGS84 {
+            if !viewModel.mapSource.usesNativeMapKit {
                 WebMercatorMapView(
                     activeCoordinate: viewModel.activeMapCoordinate,
                     activeHeadingDegrees: viewModel.activeHeadingDegrees,

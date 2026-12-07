@@ -22,11 +22,15 @@
 "appearance.dark" = "深色";
 
 "map.source.apple" = "Apple 地圖（系統預設）";
+"map.source.tencent_street" = "騰訊地圖（WGS-84）";
+"map.source.tencent_satellite" = "騰訊衛星圖（WGS-84）";
 "map.source.esri_street" = "全球街道圖（Esri · WGS-84）";
 "map.source.osm" = "OpenStreetMap（開源 · WGS-84）";
 "map.source.esri_satellite" = "全球衛星圖（Esri · WGS-84）";
 
 "map.source.apple.short" = "Apple 地圖";
+"map.source.tencent_street.short" = "騰訊地圖";
+"map.source.tencent_satellite.short" = "騰訊衛星";
 "map.source.esri_street.short" = "全球街道";
 "map.source.osm.short" = "OSM 地圖";
 "map.source.esri_satellite.short" = "全球衛星";
@@ -60,7 +64,7 @@
 "settings.language.system" = "跟隨系統";
 "settings.map_source" = "地圖資料來源";
 "settings.apple_map_style" = "Apple 地圖樣式";
-"settings.appearance.footer" = "預設使用 Apple 系統地圖（MapKit 原生）；如需純國際 WGS-84 圖磚，可切換為全球街道圖、OpenStreetMap 或全球衛星圖。";
+"settings.appearance.footer" = "預設使用 Apple 系統地圖（MapKit 原生）；中國大陸可切換為騰訊地圖 / 騰訊衛星圖（免 API Key，路網與 POI 更細）；如需純國際 WGS-84 圖磚，可切換為全球街道圖、OpenStreetMap 或全球衛星圖。";
 "settings.section.shortcuts" = "捷徑";
 "settings.shortcuts.start_summary" = "選取收藏地點 → 啟動定位 → 跳轉系統定位頁清除快取";
 "settings.shortcuts.stop_summary" = "停止定位 → 顯示倒數浮窗並跳轉系統定位頁恢復真實 GPS";

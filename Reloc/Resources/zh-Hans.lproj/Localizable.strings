@@ -22,11 +22,15 @@
 "appearance.dark" = "深色";
 
 "map.source.apple" = "Apple 地图（系统默认）";
+"map.source.tencent_street" = "腾讯地图（WGS-84）";
+"map.source.tencent_satellite" = "腾讯卫星图（WGS-84）";
 "map.source.esri_street" = "全球街道图（Esri · WGS-84）";
 "map.source.osm" = "OpenStreetMap（开源 · WGS-84）";
 "map.source.esri_satellite" = "全球卫星图（Esri · WGS-84）";
 
 "map.source.apple.short" = "Apple 地图";
+"map.source.tencent_street.short" = "腾讯地图";
+"map.source.tencent_satellite.short" = "腾讯卫星";
 "map.source.esri_street.short" = "全球街道";
 "map.source.osm.short" = "OSM 地图";
 "map.source.esri_satellite.short" = "全球卫星";
@@ -60,7 +64,7 @@
 "settings.language.system" = "跟随系统";
 "settings.map_source" = "地图数据源";
 "settings.apple_map_style" = "Apple 地图样式";
-"settings.appearance.footer" = "默认使用 Apple 系统地图（MapKit 原生）；如需无高德字样的纯国际 WGS-84 底图，可切换为全球街道图、OpenStreetMap 或全球卫星图。";
+"settings.appearance.footer" = "默认使用 Apple 系统地图（MapKit 原生）；中国大陆可切换为腾讯地图 / 腾讯卫星图（免 API Key，路网与 POI 更细）；如需无高德字样的纯国际 WGS-84 底图，可切换为全球街道图、OpenStreetMap 或全球卫星图。";
 "settings.section.shortcuts" = "快捷指令";
 "settings.shortcuts.start_summary" = "选收藏点 → 启动定位 → 跳转系统定位页清除缓存";
 "settings.shortcuts.stop_summary" = "关闭定位 → 拉起 7 秒浮窗并跳转系统定位页恢复真实 GPS";

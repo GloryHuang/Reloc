@@ -22,11 +22,15 @@
 "appearance.dark" = "ダーク";
 
 "map.source.apple" = "Appleマップ（システム標準）";
+"map.source.tencent_street" = "Tencentマップ（WGS-84）";
+"map.source.tencent_satellite" = "Tencent衛星写真（WGS-84）";
 "map.source.esri_street" = "世界市街図（Esri · WGS-84）";
 "map.source.osm" = "OpenStreetMap（オープン · WGS-84）";
 "map.source.esri_satellite" = "世界衛星写真（Esri · WGS-84）";
 
 "map.source.apple.short" = "Appleマップ";
+"map.source.tencent_street.short" = "Tencent";
+"map.source.tencent_satellite.short" = "Tencent衛星";
 "map.source.esri_street.short" = "世界市街図";
 "map.source.osm.short" = "OSM";
 "map.source.esri_satellite.short" = "衛星写真";
@@ -60,7 +64,7 @@
 "settings.language.system" = "システムに合わせる";
 "settings.map_source" = "地図ソース";
 "settings.apple_map_style" = "Appleマップのスタイル";
-"settings.appearance.footer" = "標準ではAppleマップ（MapKit）を使用します。純粋な国際WGS-84タイルを使用する場合は、世界市街図、OpenStreetMap、または世界衛星写真に切り替えてください。";
+"settings.appearance.footer" = "標準ではAppleマップ（MapKit）を使用します。中国本土はTencentマップ／Tencent衛星写真（APIキー不要、道路網とPOIが詳細）に、純粋な国際WGS-84タイルは世界市街図、OpenStreetMap、または世界衛星写真に切り替えられます。";
 "settings.section.shortcuts" = "ショートカット";
 "settings.shortcuts.start_summary" = "お気に入りを選択 → GPS開始 → 位置情報サービスを開いてキャッシュ消去";
 "settings.shortcuts.stop_summary" = "GPS停止 → 7秒PiPタイマー表示＆位置情報サービスを開いて本来のGPSへ復帰";

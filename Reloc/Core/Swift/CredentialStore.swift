@@ -27,6 +27,8 @@ public enum AppAppearanceMode: String, CaseIterable, Codable, Identifiable, Send
 
 public enum MapSource: String, CaseIterable, Codable, Identifiable, Sendable {
     case appleNative
+    case tencentStreet
+    case tencentSatellite
     case globalStreet
     case globalOSM
     case globalSatellite
@@ -36,6 +38,8 @@ public enum MapSource: String, CaseIterable, Codable, Identifiable, Sendable {
     public var title: String {
         switch self {
         case .appleNative: return L10n.tr("map.source.apple")
+        case .tencentStreet: return L10n.tr("map.source.tencent_street")
+        case .tencentSatellite: return L10n.tr("map.source.tencent_satellite")
         case .globalStreet: return L10n.tr("map.source.esri_street")
         case .globalOSM: return L10n.tr("map.source.osm")
         case .globalSatellite: return L10n.tr("map.source.esri_satellite")
@@ -45,6 +49,8 @@ public enum MapSource: String, CaseIterable, Codable, Identifiable, Sendable {
     public var shortTitle: String {
         switch self {
         case .appleNative: return L10n.tr("map.source.apple.short")
+        case .tencentStreet: return L10n.tr("map.source.tencent_street.short")
+        case .tencentSatellite: return L10n.tr("map.source.tencent_satellite.short")
         case .globalStreet: return L10n.tr("map.source.esri_street.short")
         case .globalOSM: return L10n.tr("map.source.osm.short")
         case .globalSatellite: return L10n.tr("map.source.esri_satellite.short")
@@ -52,8 +58,35 @@ public enum MapSource: String, CaseIterable, Codable, Identifiable, Sendable {
     }
 
     /// True when the tile source uses pure WGS-84 coordinates (no GCJ-02 shift in Mainland China).
+    ///
+    /// Tencent's raster endpoints (`rt*.map.gtimg.com` / `p*.map.gtimg.com`) are drawn on a plain
+    /// WGS-84 Web Mercator grid even though Tencent's public APIs hand out GCJ-02 coordinates for
+    /// Mainland China. Verified against ground truth (the Forbidden City central axis and the Bund
+    /// river bank) — the rendered raster lines up with WGS-84 landmarks, so no datum shift may be
+    /// applied when feeding or reading tile coordinates. Apple's native MapKit is the only source
+    /// that needs the GCJ-02 path.
     public var isPureWGS84: Bool {
-        self != .appleNative
+        switch self {
+        case .appleNative:
+            return false
+        case .tencentStreet, .tencentSatellite, .globalStreet, .globalOSM, .globalSatellite:
+            return true
+        }
+    }
+
+    /// True only for Apple's native `MKMapView` renderer. Every tile source, Tencent included,
+    /// is drawn by the pure UIKit `WebMercatorMapView`.
+    public var usesNativeMapKit: Bool {
+        self == .appleNative
+    }
+
+    /// Highest tile level the provider actually serves. Requests beyond this return blank
+    /// placeholder tiles (Tencent stops at z18, Esri/OSM go up to z19).
+    public var maximumTileLevel: Int {
+        switch self {
+        case .tencentStreet, .tencentSatellite: return 18
+        case .appleNative, .globalStreet, .globalOSM, .globalSatellite: return 19
+        }
     }
 }
 

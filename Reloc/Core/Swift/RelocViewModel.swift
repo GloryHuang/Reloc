@@ -552,7 +552,7 @@ public final class RelocViewModel: ObservableObject {
     // MARK: - Coordinate Mapping Helpers
 
     /// True only when displaying Apple's native MapKit with Mainland China GCJ-02 correction enabled.
-    /// Pure WGS-84 tile sources (CARTO / OSM / Esri) never apply GCJ-02 display shift.
+    /// Every tile source (Tencent included) is drawn on a WGS-84 grid and never applies the shift.
     public var usesGCJ02MapCoordinates: Bool {
         !mapSource.isPureWGS84 && gcj02CorrectionEnabled
     }

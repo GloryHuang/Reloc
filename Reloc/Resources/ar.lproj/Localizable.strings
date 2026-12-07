@@ -22,11 +22,15 @@
 "appearance.dark" = "داكن";
 
 "map.source.apple" = "خرائط Apple (الافتراضي)";
+"map.source.tencent_street" = "خرائط Tencent (WGS-84)";
+"map.source.tencent_satellite" = "أقمار Tencent الصناعية (WGS-84)";
 "map.source.esri_street" = "الشوارع العالمية (Esri · WGS-84)";
 "map.source.osm" = "OpenStreetMap (مفتوحة · WGS-84)";
 "map.source.esri_satellite" = "الأقمار الصناعية العالمية (Esri · WGS-84)";
 
 "map.source.apple.short" = "خرائط Apple";
+"map.source.tencent_street.short" = "Tencent";
+"map.source.tencent_satellite.short" = "Tencent سات";
 "map.source.esri_street.short" = "شوارع عالمية";
 "map.source.osm.short" = "OSM";
 "map.source.esri_satellite.short" = "أقمار صناعية";
@@ -60,7 +64,7 @@
 "settings.language.system" = "متابعة النظام";
 "settings.map_source" = "مصدر الخريطة";
 "settings.apple_map_style" = "نمط خرائط Apple";
-"settings.appearance.footer" = "يستخدم خرائط Apple (MapKit) افتراضيًا. بدّل إلى الشوارع العالمية أو OpenStreetMap أو الأقمار الصناعية العالمية للحصول على بلاطات WGS-84 الدولية الخالصة.";
+"settings.appearance.footer" = "يستخدم خرائط Apple (MapKit) افتراضيًا. يمكن التبديل إلى خرائط Tencent / أقمار Tencent الصناعية (بلا مفتاح API، بشبكة طرق ونقاط اهتمام أدق) للصين البرية، أو إلى الشوارع العالمية أو OpenStreetMap أو الأقمار الصناعية العالمية للحصول على بلاطات WGS-84 الدولية الخالصة.";
 "settings.section.shortcuts" = "الاختصارات";
 "settings.shortcuts.start_summary" = "اختر المفضلة ← ابدأ GPS ← انتقل إلى خدمات الموقع لمسح الذاكرة المؤقتة";
 "settings.shortcuts.stop_summary" = "أوقف GPS ← ألحق مؤقت PiP 7 ثوانٍ وانتقل إلى خدمات الموقع لـ GPS الحقيقي";
