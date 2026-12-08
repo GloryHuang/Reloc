@@ -551,11 +551,25 @@ public final class RelocViewModel: ObservableObject {
 
     // MARK: - Coordinate Mapping Helpers
 
-    /// True whenever the active basemap is drawn on a GCJ-02 grid — Apple's native MapKit and
-    /// Tencent's street/satellite tiles alike — and the user has the correction switch on.
+    /// True whenever the active basemap is drawn on a GCJ-02 grid.
+    ///
+    /// Apple's native `MKMapView` leans on the user's correction switch, because a handful of
+    /// region/locale combinations render an unshifted grid there. Tencent's raster tiles are
+    /// hard-wired to GCJ-02 and never change datum, so honouring the Apple-oriented switch for
+    /// them could only drag the whole basemap ~500 m away from the road network — the map would
+    /// then look fine on its own while every waypoint and road-snapped route landed in the
+    /// neighbouring blocks. Their conversion is therefore unconditional; the mainland polygon
+    /// gate inside `CoordinateTransform` still leaves HK/MO/TW and overseas untouched.
     /// Only the pure WGS-84 tile sources (Esri, OSM) skip the shift.
     public var usesGCJ02MapCoordinates: Bool {
-        !mapSource.isPureWGS84 && gcj02CorrectionEnabled
+        switch mapSource {
+        case .appleNative:
+            return gcj02CorrectionEnabled
+        case .tencentStreet, .tencentSatellite:
+            return true
+        case .globalStreet, .globalOSM, .globalSatellite:
+            return false
+        }
     }
 
     public func toMapCoordinate(_ wgs: CLLocationCoordinate2D) -> CLLocationCoordinate2D {
